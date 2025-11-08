@@ -1,0 +1,74 @@
+.second-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  /* 🎬 Start full screen */
+  .video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    transition:
+      all 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  
+  .video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    transition: border-radius 1s ease-in-out;
+    display: block;
+  }
+  
+  /* 🎥 Smooth shrink to left with rounded corners */
+  .video-container.shrink-left {
+    top: 50%;
+    left: 6%;
+    width: 35vw;
+    height: 55vh;
+    transform: translateY(-50%);
+    border-radius: 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* 🧾 Scrollable text */
+  .text-container {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+    position: relative;
+    margin-left: 50vw;
+    padding: 120px 6vw;
+    background: #fff;
+    color: #000;
+    min-height: 220vh;
+    z-index: 3;
+  }
+  
+  /* ✨ Fade in after shrink */
+  .text-container.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .text-container h2 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+  }
+  
+  .text-container p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 600px;
+  }
+  

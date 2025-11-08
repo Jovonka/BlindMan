@@ -1,0 +1,144 @@
+:root {
+  --color: #1f242d;
+  --clip-path: circle(15px at left);
+  --clip-path-hover: circle(70px at left);
+  --clip-path-clicked: circle(100vw at left);
+  --duration: 0.4s;
+  --timing-function: ease;
+  background: #ffffff;
+}
+
+
+/* Center content perfectly */
+.content {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertical center */
+  align-items: center; /* horizontal center */
+  text-align: center;
+  transition: opacity 0.5s ease;
+}
+.content h1 {
+  font-size: 3rem;
+  color: #1f242d;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.content p {
+  max-width: 700px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  text-align: center;
+  color: #333;
+}
+
+.wrapper {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.wrapper .video {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  clip-path: var(--clip-path);
+  transition: clip-path var(--duration) var(--timing-function), transform 2s ease,
+    width 2s ease, height 2s ease;
+
+}
+
+.wrapper .video video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 1;
+  transition: width 2s ease, height 2s ease, transform 2s ease;
+}
+
+
+
+/* Text */
+.wrapper .text {
+  position: relative;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  opacity: var(--opacity, 1);
+  transition: opacity 0.3s var(--timing-function) 0.2s;
+  color: #1f242d;
+  z-index: 2;
+}
+
+/* Input button */
+.wrapper input {
+  width: 220px;
+  height: 40px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: auto;
+  border-radius: 40px;
+  outline: none;
+  z-index: 3;
+  appearance: none;
+  cursor: pointer;
+}
+
+.wrapper input:hover ~ .video {
+  clip-path: var(--clip-path-hover);
+}
+
+.wrapper input:hover ~ .text {
+  opacity: 1;
+}
+
+.wrapper.clicked .video {
+  clip-path: var(--clip-path-clicked);
+}
+
+.wrapper.clicked .text {
+  opacity: 0;
+  transition: opacity 0.3s var(--timing-function);
+}
+
+body.video-active {
+  overflow: hidden;
+  height: 100vh;
+}
+
+body.video-active .content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Fade overlay */
+#fadeOverlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+
+#fadeOverlay.active {
+  opacity: 1;
+}
